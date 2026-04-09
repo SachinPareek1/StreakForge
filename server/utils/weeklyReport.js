@@ -182,7 +182,7 @@ async function sendWeeklyReports() {
 
         const html = generateEmailHTML(summary);
         await resend.emails.send({
-          from: "StreakForge <onboarding@resend.dev>",
+          from: "StreakForge <noreply@mail.forgestreak.tech>",
           to: user.email,
           subject: `⚡ Your Weekly StreakForge Report — ${summary.thisWeek.xp} XP earned!`,
           html,

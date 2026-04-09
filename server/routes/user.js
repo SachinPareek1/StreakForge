@@ -212,7 +212,7 @@ router.patch("/email-notifications", requireAuth, async (req, res, next) => {
         const resend = new Resend(process.env.RESEND_API_KEY);
 
         await resend.emails.send({
-          from: "StreakForge <onboarding@resend.dev>",
+          from: "StreakForge <noreply@mail.forgestreak.tech>",
           to: user.email,
           subject: "✅ Email Notifications Enabled — StreakForge",
           html: `

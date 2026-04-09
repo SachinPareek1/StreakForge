@@ -89,7 +89,7 @@ If you didn't request this code, ignore this email.<br>
 </html>`;
 
   const { error } = await resend.emails.send({
-    from: "StreakForge <onboarding@resend.dev>",
+    from: "StreakForge <noreply@mail.forgestreak.tech>",
     to: email,
     subject: `${otp} — Your StreakForge verification code`,
     html,
@@ -165,7 +165,7 @@ If you didn't request this, ignore this email.<br>
 </html>`;
 
   const { error } = await resend.emails.send({
-    from: "StreakForge <onboarding@resend.dev>",
+    from: "StreakForge <noreply@mail.forgestreak.tech>",
     to: email,
     subject: `${otp} — StreakForge password verification`,
     html,
