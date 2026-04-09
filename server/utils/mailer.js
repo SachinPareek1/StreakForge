@@ -1,24 +1,53 @@
 const nodemailer = require("nodemailer");
 const dns = require("dns");
+const { promisify } = require("util");
 
-// Force IPv4 resolution to prevent ENETUNREACH errors on IPv6-broken networks (Render free tier)
-if (dns.setDefaultResultOrder) {
-  dns.setDefaultResultOrder("ipv4first");
+const resolve4 = promisify(dns.resolve4);
+
+/**
+ * Create a transporter by first resolving smtp.gmail.com to a raw IPv4 address.
+ * This completely bypasses IPv6 — Nodemailer gets a numeric IP, no DNS involved.
+ */
+let _cachedTransporter = null;
+let _cachedAt = 0;
+
+async function getTransporter() {
+  // Cache transporter for 5 minutes
+  if (_cachedTransporter && Date.now() - _cachedAt < 5 * 60 * 1000) {
+    return _cachedTransporter;
+  }
+
+  let host = "smtp.gmail.com";
+  try {
+    const ipv4Addresses = await resolve4("smtp.gmail.com");
+    if (ipv4Addresses && ipv4Addresses.length > 0) {
+      host = ipv4Addresses[0]; // Use raw IPv4 like "142.250.4.108"
+      console.log(`[Mailer] Resolved smtp.gmail.com -> ${host} (IPv4)`);
+    }
+  } catch (e) {
+    console.warn("[Mailer] IPv4 DNS resolve failed, falling back to hostname:", e.message);
+  }
+
+  _cachedTransporter = nodemailer.createTransport({
+    host,
+    port: 465,
+    secure: true,
+    tls: {
+      servername: "smtp.gmail.com", // Required: TLS cert validates against this, not the raw IP
+      rejectUnauthorized: true,
+    },
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_APP_PASSWORD ? process.env.EMAIL_APP_PASSWORD.replace(/\s+/g, '') : '',
+    },
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    socketTimeout: 15000,
+  });
+
+  _cachedAt = Date.now();
+  return _cachedTransporter;
 }
-
-const transporter = nodemailer.createTransport({
-  host: "smtp.gmail.com",
-  port: 465, // Direct SSL
-  secure: true,
-  family: 4, // THIS forces IPv4 directly into Node's net.connect socket
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_APP_PASSWORD ? process.env.EMAIL_APP_PASSWORD.replace(/\s+/g, '') : '',
-  },
-  connectionTimeout: 10000,
-  greetingTimeout: 10000,
-  socketTimeout: 10000,
-});
 
 /**
  * Send a 6-digit OTP verification email with modern branding.
@@ -106,7 +135,8 @@ If you didn't request this code, ignore this email.<br>
 </body>
 </html>`;
 
-  await transporter.sendMail({
+  const t = await getTransporter();
+  await t.sendMail({
     from: `"StreakForge" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: `${otp} — Your StreakForge verification code`,
@@ -178,7 +208,8 @@ If you didn't request this, ignore this email.<br>
 </body>
 </html>`;
 
-  await transporter.sendMail({
+  const t = await getTransporter();
+  await t.sendMail({
     from: `"StreakForge" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: `${otp} — StreakForge password verification`,
