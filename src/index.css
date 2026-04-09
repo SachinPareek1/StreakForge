@@ -1,0 +1,340 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 40% 6%;
+    --foreground: 220 15% 90%;
+
+    --card: 222 35% 9%;
+    --card-foreground: 220 15% 90%;
+
+    --popover: 222 35% 9%;
+    --popover-foreground: 220 15% 90%;
+
+    --primary: 174 72% 56%;
+    --primary-foreground: 222 40% 6%;
+
+    --secondary: 222 25% 14%;
+    --secondary-foreground: 220 15% 90%;
+
+    --muted: 222 25% 14%;
+    --muted-foreground: 220 12% 58%;
+
+    --accent: 174 66% 60%;
+    --accent-foreground: 222 40% 6%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 20% 16%;
+    --input: 222 20% 16%;
+    --ring: 174 72% 56%;
+
+    --radius: 0.625rem;
+
+    --xp-gold: 42 78% 60%;
+    --xp-gold-foreground: 222 40% 6%;
+
+    --surface: 222 35% 9%;
+    --surface-foreground: 220 15% 90%;
+
+    --sidebar-background: 222 40% 4%;
+    --sidebar-foreground: 220 15% 90%;
+    --sidebar-primary: 174 72% 56%;
+    --sidebar-primary-foreground: 222 40% 6%;
+    --sidebar-accent: 222 25% 14%;
+    --sidebar-accent-foreground: 220 15% 90%;
+    --sidebar-border: 222 20% 12%;
+    --sidebar-ring: 174 72% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   COMPONENT LAYER — Custom premium design classes
+   ───────────────────────────────────────────────── */
+@layer components {
+
+  /* ─── Glassmorphism surfaces ─── */
+  .glass-surface {
+    background-color: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.03), 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .glass-card {
+    background-color: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px rgba(45, 212, 191, 0.04),
+      0 4px 24px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .glass-card-hover {
+    background-color: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.5);
+    border-radius: 1rem;
+    box-shadow:
+      0 0 0 1px rgba(45, 212, 191, 0.04),
+      0 4px 24px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+    padding: 1rem;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow:
+      0 0 0 1px rgba(45, 212, 191, 0.12),
+      0 8px 32px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+    border-color: hsl(var(--primary) / 0.2);
+  }
+
+  /* ─── XP / Gold glow ─── */
+  .xp-glow {
+    box-shadow: 0 0 20px hsl(var(--xp-gold) / 0.3), 0 0 40px hsl(var(--xp-gold) / 0.1);
+  }
+
+  .xp-text {
+    color: hsl(var(--xp-gold));
+    text-shadow: 0 0 12px hsl(var(--xp-gold) / 0.3);
+    font-weight: 700;
+  }
+
+  /* ─── Primary glow ─── */
+  .primary-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+  }
+
+  .primary-glow-subtle {
+    box-shadow: 0 0 8px hsl(var(--primary) / 0.15);
+  }
+
+  /* ─── Card variants ─── */
+  .card-elevated {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-elevated:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ─── Gradient text ─── */
+  .text-gradient-primary {
+    background: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(42, 78%, 60%), hsl(38, 90%, 50%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─── Buttons ─── */
+  .btn-primary {
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    transition: all 0.2s ease;
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(174, 66%, 45%));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 2px 8px hsl(var(--primary) / 0.25);
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.4);
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* ─── Decorative blobs ─── */
+  .blob-teal {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(circle, hsl(174, 72%, 56%, 0.08) 0%, transparent 70%);
+    filter: blur(60px);
+  }
+
+  .blob-purple {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(circle, hsl(270, 60%, 50%, 0.06) 0%, transparent 70%);
+    filter: blur(60px);
+  }
+
+  /* ─── Stat cards ─── */
+  .stat-card {
+    background-color: hsl(var(--card) / 0.85);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid hsl(var(--border) / 0.6);
+    border-radius: 1rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-card .stat-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-card .stat-label {
+    font-size: 0.75rem;
+    color: hsl(var(--muted-foreground));
+    font-weight: 500;
+  }
+
+  .stat-card .stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: hsl(var(--foreground));
+  }
+}
+
+/* ─────────────────────────────────────────────────
+   STITCH DESIGN SYSTEM — Glass & Glow Utilities
+   ───────────────────────────────────────────────── */
+
+/* Stitch glass-panel — primary dark surface */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Stitch glass-highlight — current user row accent */
+.glass-highlight {
+  background: rgba(19, 236, 207, 0.05);
+  backdrop-filter: blur(8px);
+  border-left: 3px solid #13eccf;
+}
+
+/* Stitch gold-glow — leaderboard #1 card */
+.gold-glow {
+  box-shadow: 0 0 40px -10px rgba(255, 215, 0, 0.3);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* Stitch chart-gradient-bar — analytics bar chart */
+.chart-gradient-bar {
+  background: linear-gradient(180deg, #2dd4bf 0%, rgba(45, 212, 191, 0.2) 100%);
+}
+
+/* Stitch active-nav-glow — sidebar active item */
+.active-nav-glow {
+  box-shadow: 0 0 15px rgba(45, 212, 191, 0.15);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+}
+
+/* Stitch glass-input — chat input container */
+.glass-input {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ─── Progress Ring Animation ─── */
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.35s;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* ─── Blob Animation (Login page) ─── */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 10s infinite;
+}
+
+/* ─── Scrollbar (Stitch dark style) ─── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0f1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* ─── Material Symbols (used by Stitch) ─── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.fill-1 {
+  font-variation-settings: 'FILL' 1;
+}
