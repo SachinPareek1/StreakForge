@@ -22,13 +22,22 @@ const MAX_DISPLAY_MESSAGES = 50;
 
 // ─── Gemini client (primary) ───
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-flash-latest"];
+const GEMINI_MODELS = ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash"];
 
 // ─── OpenRouter fallback models ───
 const OPENROUTER_MODELS = [
-  "google/gemma-4-31b-it:free",
-  "stepfun/step-3.5-flash:free",
+  "google/gemini-2.0-flash-exp:free",
+  "google/gemma-3-27b-it:free",
 ];
+
+// Helper: run a promise with a timeout
+function withTimeout(promise, ms) {
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), ms)),
+  ]);
+}
+
 
 // ─── POST /coach — Send a message to the AI Coach ───
 router.post("/coach", requireAuth, aiLimiter, async (req, res, next) => {
@@ -131,19 +140,25 @@ Rules:
       if (reply) break;
       try {
         console.log(`Coach: trying Gemini ${gemModel}...`);
-        const response = await ai.models.generateContent({
-          model: gemModel,
-          contents: geminiContents,
-          config: {
-            maxOutputTokens: 500,
-            temperature: 0.7,
-          },
-        });
+        const response = await withTimeout(
+          ai.models.generateContent({
+            model: gemModel,
+            contents: geminiContents,
+            config: {
+              maxOutputTokens: 800,
+              temperature: 0.7,
+            },
+          }),
+          20000 // 20 second timeout per model
+        );
 
         const text = response.text || "";
-        if (text.length > 0) {
+        // Quality check: reject truncated single-line responses
+        if (text.length > 50) {
           reply = text;
-          console.log(`✓ Coach OK via Gemini ${gemModel}`);
+          console.log(`✓ Coach OK via Gemini ${gemModel} (${text.length} chars)`);
+        } else {
+          console.warn(`Coach Gemini ${gemModel}: response too short (${text.length} chars), trying next...`);
         }
       } catch (err) {
         console.error(`Coach Gemini ${gemModel} error:`, err.message?.substring(0, 200));
