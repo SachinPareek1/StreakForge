@@ -8,9 +8,9 @@ if (dns.setDefaultResultOrder) {
 
 const transporter = nodemailer.createTransport({
   host: "smtp.gmail.com",
-  port: 587,
-  secure: false, // Uses STARTTLS instead of direct SSL
-  requireTLS: true,
+  port: 465, // Direct SSL
+  secure: true,
+  family: 4, // THIS forces IPv4 directly into Node's net.connect socket
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_APP_PASSWORD ? process.env.EMAIL_APP_PASSWORD.replace(/\s+/g, '') : '',
