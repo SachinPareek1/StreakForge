@@ -165,22 +165,13 @@ function generateEmailHTML(summary) {
  */
 async function sendWeeklyReports() {
   try {
-    const nodemailer = require("nodemailer");
-
-    if (!process.env.SMTP_HOST || !process.env.SMTP_USER) {
-      console.log("Weekly reports: SMTP not configured, skipping.");
+    if (!process.env.RESEND_API_KEY) {
+      console.log("Weekly reports: RESEND_API_KEY not configured, skipping.");
       return;
     }
 
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: false,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+    const { Resend } = require("resend");
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
     const users = await User.find().select("_id email name");
 
@@ -190,8 +181,8 @@ async function sendWeeklyReports() {
         if (!summary || summary.thisWeek.completions === 0) continue; // Skip inactive users
 
         const html = generateEmailHTML(summary);
-        await transporter.sendMail({
-          from: process.env.EMAIL_FROM || "StreakForge <noreply@streakforge.app>",
+        await resend.emails.send({
+          from: "StreakForge <onboarding@resend.dev>",
           to: user.email,
           subject: `⚡ Your Weekly StreakForge Report — ${summary.thisWeek.xp} XP earned!`,
           html,

@@ -208,17 +208,11 @@ router.patch("/email-notifications", requireAuth, async (req, res, next) => {
     // Send confirmation email if enabling
     if (enabled) {
       try {
-        const nodemailer = require("nodemailer");
-        const transporter = nodemailer.createTransport({
-          service: "gmail",
-          auth: {
-            user: process.env.EMAIL_USER,
-            pass: process.env.EMAIL_APP_PASSWORD,
-          },
-        });
+        const { Resend } = require("resend");
+        const resend = new Resend(process.env.RESEND_API_KEY);
 
-        await transporter.sendMail({
-          from: `"StreakForge" <${process.env.EMAIL_USER}>`,
+        await resend.emails.send({
+          from: "StreakForge <onboarding@resend.dev>",
           to: user.email,
           subject: "✅ Email Notifications Enabled — StreakForge",
           html: `
