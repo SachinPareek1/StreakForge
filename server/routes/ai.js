@@ -22,12 +22,13 @@ const MAX_DISPLAY_MESSAGES = 50;
 
 // ─── Gemini client (primary) ───
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const GEMINI_MODELS = ["gemini-2.0-flash", "gemini-2.5-flash", "gemini-1.5-flash"];
+const GEMINI_MODELS = ["gemini-2.0-flash-lite", "gemini-2.0-flash", "gemini-2.5-flash"];
 
 // ─── OpenRouter fallback models ───
 const OPENROUTER_MODELS = [
-  "google/gemini-2.0-flash-exp:free",
-  "google/gemma-3-27b-it:free",
+  "openrouter/free",
+  "nvidia/nemotron-3-super:free",
+  "meta-llama/llama-3.3-70b-instruct:free",
 ];
 
 // Helper: run a promise with a timeout
